@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 from databricks.sdk import WorkspaceClient
 
-DEFAULT_LOCAL_CSV = Path("/Users/riteshdassanijain/trendlyne_top_losers.csv")
+DEFAULT_LOCAL_CSV = Path(os.getenv("CSV_PATH", "trendlyne_top_losers.csv"))
 DEFAULT_VOLUME_PATH = "/Volumes/main/default/raw_market_data/trendlyne_top_losers.csv"
 
 
