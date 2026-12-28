@@ -1,0 +1,24 @@
+name: Probe Indian Brokers
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run sequential broker probe
+        env:
+          PROBE_TIMEOUT_SEC: "10"
+          PROBE_PAUSE_SEC: "0.4"
+        run: python check_brokers.py
+      - name: Upload probe artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: broker-probe-results
+          path: artifacts/broker_probe/
