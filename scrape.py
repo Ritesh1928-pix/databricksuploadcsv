@@ -87,5 +87,5 @@ def save_to_csv(headers: list[str], rows: list[list[str]], filename: str) -> Non
 
 if __name__ == "__main__":
     # Set headless=True once you confirm it works without challenges
-    headers, rows = scrape_trendlyne_table(URL, headless=False)
+    headers, rows = scrape_trendlyne_table(URL, headless=os.getenv("HEADLESS", "true").lower() != "false")
     save_to_csv(headers, rows, OUTPUT_FILE)
