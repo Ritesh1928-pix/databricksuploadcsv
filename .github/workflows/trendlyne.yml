@@ -17,7 +17,8 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - env:
           HEADLESS: "true"
-        run: python scrape.py
+          TRENDLYNE_TARGETS_JSON: '{"top_losers":"https://trendlyne.com/stock-screeners/price-based/top-losers/today/index/NIFTY500/nifty-500/"}'
+        run: python fetch_trendlyne_hybrid.py --mode auto
       - run: pwd && ls -la && find . -maxdepth 3 -name "*.csv"
       - env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
