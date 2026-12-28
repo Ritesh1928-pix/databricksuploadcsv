@@ -14,6 +14,9 @@ def scrape_trendlyne_table(url: str, headless: bool = os.getenv("HEADLESS", "tru
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=headless)
         context = browser.new_context(
+            locale="en-IN",
+            timezone_id="Asia/Kolkata",
+            viewport={"width": 1366, "height": 768},
             user_agent=(
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                 "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -28,7 +31,13 @@ def scrape_trendlyne_table(url: str, headless: bool = os.getenv("HEADLESS", "tru
             page.goto(url, wait_until="domcontentloaded", timeout=45000)
 
             # Wait for the screener table rows to render
-            page.wait_for_selector("table tbody tr", timeout=25000)
+            try:
+                page.wait_for_selector("table tbody tr", timeout=45000)
+            except Exception as e:
+                print(f"DEBUG url={page.url} title={page.title()!r}")
+                body_text = page.evaluate("() => document.body ? document.body.innerText.slice(0, 600) : ''")
+                print(f"DEBUG body_snippet={body_text!r}")
+                raise
             page.wait_for_timeout(2500)
 
             # Optional: scroll down to trigger lazy-loaded rows if present
