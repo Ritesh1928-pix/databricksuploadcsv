@@ -2,7 +2,7 @@ name: Trendlyne to Databricks
 
 on:
   schedule:
-    - cron: '35 10,22 * * *'
+    - cron: '0 11,23 * * *'
   workflow_dispatch:
 
 jobs:
@@ -15,7 +15,9 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt playwright
       - run: python -m playwright install --with-deps chromium
-      - run: python scrape.py
+      - env:
+          HEADLESS: "true"
+        run: python scrape.py
       - env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}

@@ -1,6 +1,7 @@
 import csv
 from bs4 import BeautifulSoup
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
+import os
 
 URL = (
     "https://trendlyne.com/stock-screeners/price-based/top-losers/today/"
