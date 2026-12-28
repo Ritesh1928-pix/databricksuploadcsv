@@ -22,7 +22,6 @@ def scrape_trendlyne_table(url: str, headless: bool = os.getenv("HEADLESS", "tru
                 "AppleWebKit/537.36 (KHTML, like Gecko) "
                 "Chrome/124.0.0.0 Safari/537.36"
             ),
-            viewport={"width": 1366, "height": 900},
         )
         page = context.new_page()
 
