@@ -7,4 +7,5 @@ requests
 pandas
 plotly
 beautifulsoup4
-bs4databricks-sdk
+beautifulsoup4
+databricks-sdk
