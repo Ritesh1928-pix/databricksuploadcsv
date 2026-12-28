@@ -10,7 +10,7 @@ URL = (
 OUTPUT_FILE = "trendlyne_top_losers.csv"
 
 
-def scrape_trendlyne_table(url: str, headless: bool = False):
+def scrape_trendlyne_table(url: str, headless: bool = os.getenv("HEADLESS", "true").lower() != "false"):
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=headless)
         context = browser.new_context(
