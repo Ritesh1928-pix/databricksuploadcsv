@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt playwright
-      - run: python -m playwright install --with-deps chromium
+      - run: python -m playwright install --with-deps firefox
       - env:
           HEADLESS: "true"
           TRENDLYNE_TARGETS_JSON: '{"top_losers":"https://trendlyne.com/stock-screeners/price-based/top-losers/today/index/NIFTY500/nifty-500/"}'
