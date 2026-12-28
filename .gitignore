@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+trendlyne_cron.log
+trendlyne_top_losers.csv
+.DS_Store

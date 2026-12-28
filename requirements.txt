@@ -1,0 +1,10 @@
+streamlit
+requests
+pandas
+plotly
+streamlit
+requests
+pandas
+plotly
+beautifulsoup4
+bs4
